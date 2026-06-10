@@ -1,0 +1,130 @@
+/* Bloomberg Terminal Color System */
+:root {
+  --bg-root: #000000;
+  --bg-panel: #0d0d0d;
+  --bg-header: #1a1a1a;
+  --bg-command: #111111;
+
+  --border-color: #2a2a2a;
+
+  --text-primary: #e8e8e8;
+  --text-secondary: #666666;
+  --text-label: #999999;
+
+  --accent-orange: #ff6600;
+  --positive: #00b300;
+  --negative: #cc0000;
+  --neutral: #888888;
+
+  --font-mono: 'Courier New', 'Lucida Console', monospace;
+  --font-size-base: 13px;
+  --font-size-sm: 11px;
+  --font-size-lg: 15px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-root);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-base);
+}
+
+/* Panel base */
+.panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  overflow: hidden;
+}
+
+.panel-header {
+  background: var(--bg-header);
+  color: var(--accent-orange);
+  font-size: var(--font-size-sm);
+  font-weight: bold;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--border-color);
+  letter-spacing: 1px;
+}
+
+.panel-body {
+  flex: 1;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+.panel-placeholder {
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: var(--font-size-sm);
+}
+
+/* Command bar */
+.command-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-command);
+  border-bottom: 1px solid var(--accent-orange);
+  padding: 0 12px;
+  height: 40px;
+}
+
+.command-ticker {
+  color: var(--accent-orange);
+  font-weight: bold;
+  font-size: var(--font-size-lg);
+  min-width: 80px;
+}
+
+.command-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-base);
+  outline: none;
+}
+
+.command-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.command-time {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* Terminal grid */
+.terminal-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.terminal-grid {
+  display: grid;
+  grid-template-columns: 30% 70%;
+  grid-template-rows: 60% 40%;
+  flex: 1;
+  gap: 1px;
+  background: var(--border-color);
+  overflow: hidden;
+}
