@@ -19,11 +19,14 @@ async def get_price(ticker: str) -> dict | None:
     result = client.table("price_cache").select("*").eq("ticker", ticker).execute()
     if result.data:
         row = result.data[0]
-        cached_at = datetime.fromisoformat(row["cached_at"])
-        if cached_at.tzinfo is None:
-            cached_at = cached_at.replace(tzinfo=timezone.utc)
-        if datetime.now(timezone.utc) - cached_at < CACHE_TTL:
-            return row
+        try:
+            cached_at = datetime.fromisoformat(row["cached_at"])
+            if cached_at.tzinfo is None:
+                cached_at = cached_at.replace(tzinfo=timezone.utc)
+            if datetime.now(timezone.utc) - cached_at < CACHE_TTL:
+                return row
+        except (ValueError, KeyError):
+            pass
 
     data: dict | None = None
     if _is_b3(ticker):
@@ -44,7 +47,7 @@ async def get_price(ticker: str) -> dict | None:
 async def fetch_all_prices() -> list[dict]:
     client = get_client()
     watchlist = client.table("watchlist").select("ticker").execute()
-    tickers = [row["ticker"] for row in watchlist.data]
+    tickers = [row["ticker"] for row in (watchlist.data or [])]
 
     results = []
     for ticker in tickers:
