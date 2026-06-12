@@ -2,11 +2,29 @@ from __future__ import annotations
 from dotenv import load_dotenv
 load_dotenv()
 
+import asyncio
+from contextlib import asynccontextmanager
+from typing import AsyncGenerator
+
 from fastapi import FastAPI
 from app.watchlist.router import router as watchlist_router
+from app.market_data.router import router as market_router, market_broadcast_loop
 
-app = FastAPI(title="Terminal Hayato API")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+    task = asyncio.create_task(market_broadcast_loop())
+    yield
+    task.cancel()
+    try:
+        await task
+    except asyncio.CancelledError:
+        pass
+
+
+app = FastAPI(title="Terminal Hayato API", lifespan=lifespan)
 app.include_router(watchlist_router)
+app.include_router(market_router)
 
 
 @app.get("/health")
