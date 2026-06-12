@@ -192,3 +192,166 @@ body,
   font-size: var(--font-size-sm);
   padding: 4px 6px;
 }
+
+/* ── Chart Modal ──────────────────────────────────── */
+
+.chart-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.chart-modal {
+  background: #111;
+  border: 1px solid #f0c040;
+  border-radius: 4px;
+  width: min(90vw, 900px);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chart-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.chart-modal-ticker {
+  color: #f0c040;
+  font-weight: bold;
+  font-size: 16px;
+  font-family: 'Courier New', monospace;
+}
+
+.chart-modal-price {
+  color: #c8c8c8;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+}
+
+.chart-modal-change {
+  font-size: 13px;
+  font-family: 'Courier New', monospace;
+}
+
+.chart-modal-change.positive {
+  color: #00cc66;
+}
+
+.chart-modal-change.negative {
+  color: #ff4444;
+}
+
+.chart-modal-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 4px;
+}
+
+.chart-modal-close:hover {
+  color: #c8c8c8;
+}
+
+.chart-modal-ohlcv {
+  display: flex;
+  gap: 16px;
+  padding: 4px 12px;
+  background: #0f0f0f;
+  border-bottom: 1px solid #1a1a1a;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+}
+
+.ohlcv-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.ohlcv-label {
+  color: #555;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.ohlcv-value {
+  color: #c8c8c8;
+}
+
+.chart-modal-periods {
+  display: flex;
+  gap: 6px;
+  padding: 4px 12px;
+  background: #151515;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.period-btn {
+  background: none;
+  border: 1px solid #2a2a2a;
+  color: #555;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+}
+
+.period-btn:hover {
+  color: #c8c8c8;
+  border-color: #555;
+}
+
+.period-btn.active {
+  background: #f0c040;
+  color: #000;
+  font-weight: bold;
+  border-color: #f0c040;
+}
+
+.chart-modal-chart-area {
+  flex: 1;
+  min-height: 300px;
+  position: relative;
+}
+
+.chart-modal-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #555;
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chart-modal-retry-btn {
+  background: none;
+  border: 1px solid #f0c040;
+  color: #f0c040;
+  padding: 4px 12px;
+  border-radius: 2px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+}
+
+.chart-modal-retry-btn:hover {
+  background: #f0c040;
+  color: #000;
+}
