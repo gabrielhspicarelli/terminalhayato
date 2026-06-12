@@ -32,7 +32,7 @@ async def get_price(ticker: str) -> dict | None:
     if _is_b3(ticker):
         data = await brapi_fetch(ticker)
     if data is None:
-        loop = asyncio.get_event_loop()
+        loop = asyncio.get_running_loop()
         data = await loop.run_in_executor(None, yf_fetch, ticker)
 
     if data:
