@@ -128,3 +128,67 @@ body,
   background: var(--border-color);
   overflow: hidden;
 }
+
+/* Watchlist Table */
+.watchlist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.watchlist-table th {
+  color: var(--text-label);
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.watchlist-table td {
+  padding: 3px 6px;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.watchlist-table tr:hover td {
+  background: var(--bg-header);
+}
+
+.ticker-symbol {
+  color: var(--accent-orange);
+  font-weight: bold;
+}
+
+.positive { color: var(--positive); }
+.negative { color: var(--negative); }
+
+.watchlist-add-form {
+  padding: 4px 0 6px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.watchlist-remove {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 4px;
+  font-family: var(--font-mono);
+}
+
+.watchlist-remove:hover { color: var(--negative); }
+
+.watchlist-updated {
+  font-size: 10px;
+  color: var(--text-secondary);
+  padding: 4px 6px;
+  border-top: 1px solid var(--border-color);
+  margin-top: 4px;
+}
+
+.watchlist-error {
+  color: var(--negative);
+  font-size: var(--font-size-sm);
+  padding: 4px 6px;
+}
