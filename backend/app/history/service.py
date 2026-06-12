@@ -1,11 +1,14 @@
 from __future__ import annotations
 import asyncio
+import logging
 import os
 import re
 from datetime import datetime, timezone
 
 import httpx
 import yfinance as yf
+
+_logger = logging.getLogger(__name__)
 
 _BRAPI_BASE = "https://brapi.dev/api/quote"
 
@@ -39,6 +42,7 @@ async def _fetch_brapi(ticker: str, period: str) -> list[dict] | None:
             resp.raise_for_status()
             data = resp.json()
     except Exception:
+        _logger.warning("brapi fetch failed for %s/%s", ticker, period, exc_info=True)
         return None
 
     results = data.get("results", [])
@@ -50,13 +54,15 @@ async def _fetch_brapi(ticker: str, period: str) -> list[dict] | None:
 
     bars = []
     for h in historical:
+        if not all(h.get(f) is not None for f in ("open", "high", "low", "close")):
+            continue
         date_str = datetime.fromtimestamp(h["date"], tz=timezone.utc).strftime("%Y-%m-%d")
         bars.append({
             "time": date_str,
-            "open": round(float(h.get("open") or 0), 2),
-            "high": round(float(h.get("high") or 0), 2),
-            "low": round(float(h.get("low") or 0), 2),
-            "close": round(float(h.get("close") or 0), 2),
+            "open": round(float(h["open"]), 2),
+            "high": round(float(h["high"]), 2),
+            "low": round(float(h["low"]), 2),
+            "close": round(float(h["close"]), 2),
             "volume": int(h.get("volume") or 0),
         })
     return bars or None
@@ -68,6 +74,7 @@ def _fetch_yfinance(ticker: str, period: str) -> list[dict] | None:
     try:
         df = yf.Ticker(yf_ticker).history(period=yf_period, interval=yf_interval)
     except Exception:
+        _logger.warning("yfinance fetch failed for %s/%s", ticker, period, exc_info=True)
         return None
 
     if df.empty:
@@ -90,12 +97,15 @@ def _fetch_yfinance(ticker: str, period: str) -> list[dict] | None:
 
 
 async def get_history(ticker: str, period: str) -> dict | None:
+    if period not in _YF_PARAMS:
+        return None
     bars: list[dict] | None = None
 
     if _is_b3(ticker) and period != "1D":
         bars = await _fetch_brapi(ticker, period)
 
     if bars is None:
+        # yfinance uses sync requests internally; run in executor to avoid blocking the event loop
         loop = asyncio.get_running_loop()
         bars = await loop.run_in_executor(None, _fetch_yfinance, ticker, period)
 
