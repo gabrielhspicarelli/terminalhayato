@@ -11,7 +11,11 @@ function formatVolume(v: number): string {
   return String(v)
 }
 
-export function WatchlistPanel() {
+interface WatchlistPanelProps {
+  onTickerSelect?: (ticker: string, price: number, change: number) => void
+}
+
+export function WatchlistPanel({ onTickerSelect }: WatchlistPanelProps) {
   const { data, connected } = useMarketSocket(WS_URL)
   const [input, setInput] = useState('')
   const [error, setError] = useState('')
@@ -63,7 +67,7 @@ export function WatchlistPanel() {
             </thead>
             <tbody>
               {tickers.map(t => (
-                <tr key={t.ticker}>
+                <tr key={t.ticker} onClick={() => onTickerSelect?.(t.ticker, t.price, t.change_pct)}>
                   <td className="ticker-symbol">{t.ticker}</td>
                   <td>{t.price.toFixed(2)}</td>
                   <td className={t.change_pct >= 0 ? 'positive' : 'negative'}>
