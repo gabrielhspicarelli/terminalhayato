@@ -36,8 +36,10 @@ async def get_price(ticker: str) -> dict | None:
         data = await loop.run_in_executor(None, yf_fetch, ticker)
 
     if data:
+        # price_cache não tem coluna "name" — excluir antes do upsert
+        cache_row = {k: v for k, v in data.items() if k != "name"}
         client.table("price_cache").upsert({
-            **data,
+            **cache_row,
             "cached_at": datetime.now(timezone.utc).isoformat(),
         }).execute()
 
