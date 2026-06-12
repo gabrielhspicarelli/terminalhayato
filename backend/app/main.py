@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from app.watchlist.router import router as watchlist_router
 from app.market_data.router import router as market_router, market_broadcast_loop
 from app.history.router import router as history_router
@@ -24,6 +25,12 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
 
 app = FastAPI(title="Terminal Hayato API", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 app.include_router(watchlist_router)
 app.include_router(market_router)
 app.include_router(history_router)
