@@ -76,7 +76,7 @@ export function WatchlistPanel({ onTickerSelect }: WatchlistPanelProps) {
                   <td>{formatVolume(t.volume)}</td>
                   <td>{t.low.toFixed(2)} / {t.high.toFixed(2)}</td>
                   <td>
-                    <button className="watchlist-remove" onClick={() => handleRemove(t.ticker)}>
+                    <button className="watchlist-remove" onClick={(e) => { e.stopPropagation(); handleRemove(t.ticker) }}>
                       ×
                     </button>
                   </td>
