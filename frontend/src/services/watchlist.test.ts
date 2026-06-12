@@ -32,6 +32,11 @@ describe('removeTicker', () => {
     await removeTicker('PETR4')
     expect(fetch).toHaveBeenCalledWith(`${BASE}/watchlist/PETR4`, { method: 'DELETE' })
   })
+
+  it('throws when response is not ok', async () => {
+    vi.mocked(fetch).mockResolvedValue(new Response('{}', { status: 404 }))
+    await expect(removeTicker('INVALID')).rejects.toThrow()
+  })
 })
 
 describe('getWatchlist', () => {
@@ -41,5 +46,10 @@ describe('getWatchlist', () => {
     )
     const result = await getWatchlist()
     expect(result).toEqual(['PETR4', 'VALE3'])
+  })
+
+  it('throws when response is not ok', async () => {
+    vi.mocked(fetch).mockResolvedValue(new Response('{}', { status: 500 }))
+    await expect(getWatchlist()).rejects.toThrow()
   })
 })
