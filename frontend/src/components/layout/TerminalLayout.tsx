@@ -36,7 +36,13 @@ export function TerminalLayout() {
         />
         <ChartPanel />
         <NewsPanel />
-        <MacroPanel />
+        <MacroPanel
+          indices={data?.macro ?? []}
+          updatedAt={data?.updated_at}
+          onIndexSelect={(ticker, price, change) =>
+            setSelectedAsset({ ticker, price, change })
+          }
+        />
       </main>
       <ChartModal
         ticker={selectedAsset?.ticker ?? null}

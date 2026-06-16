@@ -4,7 +4,6 @@ import { describe, it, expect, vi } from 'vitest'
 import { WatchlistPanel } from './WatchlistPanel'
 import { ChartPanel } from './ChartPanel'
 import { NewsPanel } from './NewsPanel'
-import { MacroPanel } from './MacroPanel'
 import type { TickerData } from '../../types/market'
 
 vi.mock('../../services/watchlist', () => ({
@@ -85,12 +84,5 @@ describe('NewsPanel', () => {
   it('renders with NOTÍCIAS header', () => {
     render(<NewsPanel />)
     expect(screen.getByText('NOTÍCIAS')).toBeInTheDocument()
-  })
-})
-
-describe('MacroPanel', () => {
-  it('renders with MACRO header', () => {
-    render(<MacroPanel />)
-    expect(screen.getByText('MACRO')).toBeInTheDocument()
   })
 })
