@@ -10,7 +10,8 @@ MOCK_PRICES = [
 
 
 def test_websocket_sends_market_update_on_connect():
-    with patch("app.market_data.router.fetch_all_prices", new_callable=AsyncMock, return_value=MOCK_PRICES):
+    with patch("app.market_data.router.fetch_all_prices", new_callable=AsyncMock, return_value=MOCK_PRICES), \
+         patch("app.market_data.router.fetch_macro_prices", new_callable=AsyncMock, return_value=[]):
         with TestClient(app) as client:
             with client.websocket_connect("/ws/market") as ws:
                 data = ws.receive_json()
@@ -21,7 +22,8 @@ def test_websocket_sends_market_update_on_connect():
 
 
 def test_websocket_sends_empty_tickers_when_watchlist_empty():
-    with patch("app.market_data.router.fetch_all_prices", new_callable=AsyncMock, return_value=[]):
+    with patch("app.market_data.router.fetch_all_prices", new_callable=AsyncMock, return_value=[]), \
+         patch("app.market_data.router.fetch_macro_prices", new_callable=AsyncMock, return_value=[]):
         with TestClient(app) as client:
             with client.websocket_connect("/ws/market") as ws:
                 data = ws.receive_json()

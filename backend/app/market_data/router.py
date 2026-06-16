@@ -2,7 +2,7 @@ from __future__ import annotations
 import asyncio
 from datetime import datetime, timezone
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
-from .service import fetch_all_prices
+from .service import fetch_all_prices, fetch_macro_prices
 
 router = APIRouter(tags=["market_data"])
 
@@ -37,8 +37,10 @@ manager = ConnectionManager()
 async def websocket_endpoint(ws: WebSocket) -> None:
     await manager.connect(ws)
     tickers = await fetch_all_prices()
+    macro = await fetch_macro_prices()
     await ws.send_json({
         "tickers": tickers,
+        "macro": macro,
         "updated_at": datetime.now(timezone.utc).isoformat(),
     })
     try:
@@ -52,7 +54,9 @@ async def market_broadcast_loop() -> None:
     while True:
         await asyncio.sleep(15)
         tickers = await fetch_all_prices()
+        macro = await fetch_macro_prices()
         await manager.broadcast({
             "tickers": tickers,
+            "macro": macro,
             "updated_at": datetime.now(timezone.utc).isoformat(),
         })

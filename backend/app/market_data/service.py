@@ -8,6 +8,17 @@ from app.market_data.sources.yfinance_source import fetch_quote as yf_fetch
 
 CACHE_TTL = timedelta(seconds=60)
 
+# Símbolos macro de tempo real (índices, câmbio, cripto). Nenhum casa com
+# _is_b3, então todos caem no yfinance via get_price().
+MACRO_TICKERS: list[str] = [
+    "^BVSP",     # Ibovespa
+    "^GSPC",     # S&P 500
+    "^IXIC",     # Nasdaq
+    "BRL=X",     # Dólar/BRL
+    "EURBRL=X",  # Euro/BRL
+    "BTC-USD",   # Bitcoin
+]
+
 
 def _is_b3(ticker: str) -> bool:
     return bool(re.match(r'^[A-Z]{4}\d{1,2}$', ticker))
@@ -53,6 +64,15 @@ async def fetch_all_prices() -> list[dict]:
 
     results = []
     for ticker in tickers:
+        data = await get_price(ticker)
+        if data:
+            results.append(data)
+    return results
+
+
+async def fetch_macro_prices() -> list[dict]:
+    results = []
+    for ticker in MACRO_TICKERS:
         data = await get_price(ticker)
         if data:
             results.append(data)
