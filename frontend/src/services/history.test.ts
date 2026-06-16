@@ -34,4 +34,13 @@ describe('fetchHistory', () => {
 
     await expect(fetchHistory('INVALID', '1M')).rejects.toThrow('404')
   })
+
+  it('URL-encodes tickers with special characters', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ ticker: '^BVSP', period: '1M', bars: [] }),
+    }))
+    await fetchHistory('^BVSP', '1M')
+    expect(fetch).toHaveBeenCalledWith(expect.stringContaining('/history/%5EBVSP?period=1M'))
+  })
 })
