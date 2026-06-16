@@ -12,7 +12,7 @@ vi.mock('../../services/watchlist', () => ({
   removeTicker: vi.fn(),
 }))
 
-import { addTicker } from '../../services/watchlist'
+import { addTicker, removeTicker } from '../../services/watchlist'
 
 const MOCK_TICKERS: TickerData[] = [{
   ticker: 'PETR4', name: 'Petrobras', price: 37.42,
@@ -43,6 +43,34 @@ describe('WatchlistPanel', () => {
     render(<WatchlistPanel tickers={[]} connected={false} />)
     await user.type(screen.getByRole('textbox'), 'VALE3{Enter}')
     expect(addTicker).toHaveBeenCalledWith('VALE3')
+  })
+
+  it('shows reconnecting indicator when disconnected', () => {
+    render(<WatchlistPanel tickers={[]} connected={false} />)
+    expect(screen.getByText(/reconectando/i)).toBeInTheDocument()
+  })
+
+  it('hides reconnecting indicator when connected', () => {
+    render(<WatchlistPanel tickers={[]} connected={true} />)
+    expect(screen.queryByText(/reconectando/i)).not.toBeInTheDocument()
+  })
+
+  it('calls onTickerSelect when a ticker row is clicked', async () => {
+    const onTickerSelect = vi.fn()
+    const user = userEvent.setup()
+    render(<WatchlistPanel tickers={MOCK_TICKERS} connected={true} onTickerSelect={onTickerSelect} />)
+    await user.click(screen.getByText('PETR4'))
+    expect(onTickerSelect).toHaveBeenCalledWith('PETR4', 37.42, 1.24)
+  })
+
+  it('remove button does not trigger row selection (stopPropagation)', async () => {
+    vi.mocked(removeTicker).mockResolvedValue(undefined)
+    const onTickerSelect = vi.fn()
+    const user = userEvent.setup()
+    render(<WatchlistPanel tickers={MOCK_TICKERS} connected={true} onTickerSelect={onTickerSelect} />)
+    await user.click(screen.getByText('×'))
+    expect(removeTicker).toHaveBeenCalledWith('PETR4')
+    expect(onTickerSelect).not.toHaveBeenCalled()
   })
 })
 
