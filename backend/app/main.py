@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.watchlist.router import router as watchlist_router
 from app.market_data.router import router as market_router, market_broadcast_loop
 from app.history.router import router as history_router
+from app.macro.router import router as macro_router
 
 
 @asynccontextmanager
@@ -34,6 +35,7 @@ app.add_middleware(
 app.include_router(watchlist_router)
 app.include_router(market_router)
 app.include_router(history_router)
+app.include_router(macro_router)
 
 
 @app.get("/health")
