@@ -1,9 +1,6 @@
 import { useState } from 'react'
-import { useMarketSocket } from '../../hooks/useMarketSocket'
 import { addTicker, removeTicker } from '../../services/watchlist'
-
-const API_URL = (import.meta.env.VITE_API_URL as string) || 'http://localhost:8000'
-const WS_URL = API_URL.replace('http', 'ws') + '/ws/market'
+import type { TickerData } from '../../types/market'
 
 function formatVolume(v: number): string {
   if (v >= 1_000_000) return `${(v / 1_000_000).toFixed(1)}M`
@@ -12,11 +9,13 @@ function formatVolume(v: number): string {
 }
 
 interface WatchlistPanelProps {
+  tickers: TickerData[]
+  connected: boolean
+  updatedAt?: string
   onTickerSelect?: (ticker: string, price: number, change: number) => void
 }
 
-export function WatchlistPanel({ onTickerSelect }: WatchlistPanelProps) {
-  const { data, connected } = useMarketSocket(WS_URL)
+export function WatchlistPanel({ tickers, connected, updatedAt, onTickerSelect }: WatchlistPanelProps) {
   const [input, setInput] = useState('')
   const [error, setError] = useState('')
 
@@ -36,8 +35,6 @@ export function WatchlistPanel({ onTickerSelect }: WatchlistPanelProps) {
   async function handleRemove(ticker: string) {
     try { await removeTicker(ticker) } catch { /* ignore */ }
   }
-
-  const tickers = data?.tickers ?? []
 
   return (
     <div className="panel">
@@ -85,9 +82,9 @@ export function WatchlistPanel({ onTickerSelect }: WatchlistPanelProps) {
             </tbody>
           </table>
         )}
-        {data && (
+        {updatedAt && (
           <div className="watchlist-updated">
-            Atualizado: {new Date(data.updated_at).toLocaleTimeString('pt-BR')}
+            Atualizado: {new Date(updatedAt).toLocaleTimeString('pt-BR')}
           </div>
         )}
       </div>

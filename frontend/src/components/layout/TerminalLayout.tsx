@@ -1,10 +1,14 @@
 import { useState } from 'react'
+import { useMarketSocket } from '../../hooks/useMarketSocket'
 import { CommandBar } from './CommandBar'
 import { WatchlistPanel } from '../panels/WatchlistPanel'
 import { ChartPanel } from '../panels/ChartPanel'
 import { NewsPanel } from '../panels/NewsPanel'
 import { MacroPanel } from '../panels/MacroPanel'
 import { ChartModal } from '../panels/ChartModal'
+
+const API_URL = (import.meta.env.VITE_API_URL as string) || 'http://localhost:8000'
+const WS_URL = API_URL.replace('http', 'ws') + '/ws/market'
 
 interface SelectedAsset {
   ticker: string
@@ -14,6 +18,7 @@ interface SelectedAsset {
 
 export function TerminalLayout() {
   const [selectedAsset, setSelectedAsset] = useState<SelectedAsset | null>(null)
+  const { data, connected } = useMarketSocket(WS_URL)
 
   return (
     <div className="terminal-root">
@@ -22,6 +27,9 @@ export function TerminalLayout() {
       </header>
       <main className="terminal-grid">
         <WatchlistPanel
+          tickers={data?.tickers ?? []}
+          connected={connected}
+          updatedAt={data?.updated_at}
           onTickerSelect={(ticker, price, change) =>
             setSelectedAsset({ ticker, price, change })
           }
