@@ -1,3 +1,5 @@
+import type { MacroIndex } from './macro'
+
 export interface TickerData {
   ticker: string
   name: string
@@ -12,5 +14,6 @@ export interface TickerData {
 
 export interface MarketUpdate {
   tickers: TickerData[]
+  macro?: MacroIndex[]
   updated_at: string
 }
