@@ -355,3 +355,89 @@ body,
   background: #f0c040;
   color: #000;
 }
+
+/* ── Macro Panel ──────────────────────────────────── */
+.macro-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.macro-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 3px 4px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.macro-row.clickable {
+  cursor: pointer;
+}
+
+.macro-row.clickable:hover {
+  background: var(--bg-header);
+}
+
+.macro-label {
+  color: var(--accent-orange);
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.macro-value {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.macro-change {
+  font-variant-numeric: tabular-nums;
+  min-width: 64px;
+  text-align: right;
+}
+
+/* Ícone "?" com tooltip */
+.macro-help {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--text-secondary);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  font-size: 9px;
+  cursor: help;
+}
+
+.macro-tooltip {
+  position: absolute;
+  bottom: 130%;
+  left: 0;
+  width: 220px;
+  background: #000;
+  border: 1px solid var(--accent-orange);
+  color: var(--text-primary);
+  padding: 6px 8px;
+  font-size: var(--font-size-sm);
+  font-weight: normal;
+  border-radius: 3px;
+  z-index: 20;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.1s;
+}
+
+.macro-help:hover .macro-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.macro-updated {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  margin-top: 6px;
+}
