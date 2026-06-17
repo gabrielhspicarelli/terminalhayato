@@ -5,7 +5,6 @@ import { WatchlistPanel } from '../panels/WatchlistPanel'
 import { ChartPanel } from '../panels/ChartPanel'
 import { NewsPanel } from '../panels/NewsPanel'
 import { MacroPanel } from '../panels/MacroPanel'
-import { ChartModal } from '../panels/ChartModal'
 
 const API_URL = (import.meta.env.VITE_API_URL as string) || 'http://localhost:8000'
 const WS_URL = API_URL.replace('http', 'ws') + '/ws/market'
@@ -35,7 +34,12 @@ export function TerminalLayout() {
             setSelectedAsset({ ticker, price, change, name })
           }
         />
-        <ChartPanel />
+        <ChartPanel
+          ticker={selectedAsset?.ticker ?? null}
+          price={selectedAsset?.price ?? null}
+          change={selectedAsset?.change ?? null}
+          onClose={() => setSelectedAsset(null)}
+        />
         <NewsPanel
           selectedName={selectedAsset?.name ?? null}
           selectedTicker={selectedAsset?.ticker ?? null}
@@ -49,13 +53,6 @@ export function TerminalLayout() {
           }
         />
       </main>
-      <ChartModal
-        ticker={selectedAsset?.ticker ?? null}
-        price={selectedAsset?.price ?? null}
-        change={selectedAsset?.change ?? null}
-        name={selectedAsset?.name ?? null}
-        onClose={() => setSelectedAsset(null)}
-      />
     </div>
   )
 }

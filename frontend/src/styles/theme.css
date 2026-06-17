@@ -541,3 +541,77 @@ body,
   color: var(--text-secondary);
   font-size: var(--font-size-sm);
 }
+
+/* ── Chart Panel (gráfico inline no quadrante GRÁFICO) ─ */
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-panel .panel-body {
+  overflow: hidden;
+  padding: 6px 8px;
+}
+
+.chart-panel-ticker {
+  color: var(--accent-orange);
+  font-weight: bold;
+}
+
+.chart-panel-price {
+  color: var(--text-primary);
+  font-weight: normal;
+}
+
+.chart-panel-change {
+  font-weight: normal;
+}
+
+.chart-panel-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: var(--font-size-base);
+  font-family: var(--font-mono);
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.chart-panel-close:hover {
+  color: var(--negative);
+}
+
+.chart-panel-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chart-panel-ohlcv {
+  display: flex;
+  gap: 14px;
+  font-size: var(--font-size-sm);
+  color: var(--text-primary);
+  min-height: 18px;
+  margin-bottom: 4px;
+}
+
+.chart-panel-periods {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.chart-panel-chart {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.chart-panel-canvas {
+  position: absolute;
+  inset: 0;
+}
