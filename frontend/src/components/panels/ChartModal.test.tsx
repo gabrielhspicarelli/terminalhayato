@@ -19,7 +19,10 @@ vi.mock('../../services/history', () => ({
   fetchHistory: vi.fn(),
 }))
 
+vi.mock('../../services/news', () => ({ fetchNews: vi.fn() }))
+
 import { fetchHistory } from '../../services/history'
+import { fetchNews } from '../../services/news'
 
 const MOCK_BARS = {
   ticker: 'PETR4',
@@ -32,6 +35,7 @@ const MOCK_BARS = {
 describe('ChartModal', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(fetchNews).mockResolvedValue({ items: [], query: null })
   })
 
   it('renders null when ticker is null', () => {

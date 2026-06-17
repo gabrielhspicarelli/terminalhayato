@@ -52,6 +52,7 @@ export function TerminalLayout() {
         ticker={selectedAsset?.ticker ?? null}
         price={selectedAsset?.price ?? null}
         change={selectedAsset?.change ?? null}
+        name={selectedAsset?.name ?? null}
         onClose={() => setSelectedAsset(null)}
       />
     </div>

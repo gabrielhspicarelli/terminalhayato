@@ -8,7 +8,9 @@ import {
   type MouseEventParams,
 } from 'lightweight-charts'
 import { fetchHistory } from '../../services/history'
+import { fetchNews } from '../../services/news'
 import type { OHLCVBar, Period } from '../../types/history'
+import type { NewsItem } from '../../types/news'
 
 const PERIODS: Period[] = ['1D', '1M', '3M', '1A']
 
@@ -16,6 +18,7 @@ interface Props {
   ticker: string | null
   price: number | null
   change: number | null
+  name?: string | null
   onClose: () => void
 }
 
@@ -25,7 +28,7 @@ function formatVolume(v: number): string {
   return String(v)
 }
 
-export function ChartModal({ ticker, price, change, onClose }: Props) {
+export function ChartModal({ ticker, price, change, name, onClose }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const chartRef = useRef<IChartApi | null>(null)
   const seriesRef = useRef<ISeriesApi<'Candlestick'> | null>(null)
@@ -34,6 +37,7 @@ export function ChartModal({ ticker, price, change, onClose }: Props) {
   const [error, setError] = useState<string | null>(null)
   const [hoveredBar, setHoveredBar] = useState<OHLCVBar | null>(null)
   const [retryKey, setRetryKey] = useState(0)
+  const [news, setNews] = useState<NewsItem[]>([])
 
   // Close on Esc
   useEffect(() => {
@@ -100,6 +104,16 @@ export function ChartModal({ ticker, price, change, onClose }: Props) {
     return () => { cancelled = true }
   }, [ticker, period, retryKey])
 
+  // Notícias do ativo quando o modal abre
+  useEffect(() => {
+    if (!ticker) return
+    let cancelled = false
+    fetchNews(name ?? ticker)
+      .then(res => { if (!cancelled) setNews(res.items.slice(0, 5)) })
+      .catch(() => { if (!cancelled) setNews([]) })
+    return () => { cancelled = true }
+  }, [ticker, name])
+
   if (!ticker) return null
 
   const positiveChange = (change ?? 0) >= 0
@@ -159,6 +173,26 @@ export function ChartModal({ ticker, price, change, onClose }: Props) {
             </div>
           )}
           <div ref={containerRef} style={{ visibility: loading || !!error ? 'hidden' : 'visible' }} />
+        </div>
+
+        <div className="chart-modal-news">
+          <div className="chart-modal-news-header">NOTÍCIAS</div>
+          {news.length === 0 ? (
+            <div className="chart-modal-news-empty">sem notícias para {name ?? ticker}</div>
+          ) : (
+            <ul className="news-list">
+              {news.map((it, idx) => (
+                <li key={`${it.link}-${idx}`} className="news-item">
+                  <a href={it.link} target="_blank" rel="noopener noreferrer" className="news-title">
+                    {it.title}
+                  </a>
+                  <div className="news-meta">
+                    <span className="news-source">{it.source}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </div>
