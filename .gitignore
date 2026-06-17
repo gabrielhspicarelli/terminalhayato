@@ -35,3 +35,6 @@ dist/
 coverage/
 .coverage
 htmlcov/
+
+# Configuração local do Claude Code
+.claude/
