@@ -36,7 +36,10 @@ export function TerminalLayout() {
           }
         />
         <ChartPanel />
-        <NewsPanel />
+        <NewsPanel
+          selectedName={selectedAsset?.name ?? null}
+          onClearFilter={() => setSelectedAsset(null)}
+        />
         <MacroPanel
           indices={data?.macro ?? []}
           updatedAt={data?.updated_at}
