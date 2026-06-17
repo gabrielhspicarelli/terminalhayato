@@ -9,7 +9,7 @@ _logger = logging.getLogger(__name__)
 
 # (rótulo da fonte, url do feed)
 FEEDS: list[tuple[str, str]] = [
-    ("InfoMoney", "https://www.infomoney.com.br/feed/"),
+    ("Money Times", "https://www.moneytimes.com.br/feed/"),
     ("Yahoo Finance", "https://finance.yahoo.com/news/rssindex"),
 ]
 
