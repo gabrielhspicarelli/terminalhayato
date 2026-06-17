@@ -35,7 +35,7 @@ describe('MacroPanel', () => {
     const onIndexSelect = vi.fn()
     render(<MacroPanel indices={INDICES} onIndexSelect={onIndexSelect} />)
     fireEvent.click(screen.getByText('IBOV'))
-    expect(onIndexSelect).toHaveBeenCalledWith('^BVSP', 127430, 0.31)
+    expect(onIndexSelect).toHaveBeenCalledWith('^BVSP', 127430, 0.31, 'IBOV')
     await waitFor(() => expect(screen.getByText('SELIC')).toBeInTheDocument())
     fireEvent.click(screen.getByText('SELIC'))
     expect(onIndexSelect).toHaveBeenCalledTimes(1)

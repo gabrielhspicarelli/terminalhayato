@@ -12,7 +12,7 @@ interface WatchlistPanelProps {
   tickers: TickerData[]
   connected: boolean
   updatedAt?: string
-  onTickerSelect?: (ticker: string, price: number, change: number) => void
+  onTickerSelect?: (ticker: string, price: number, change: number, name: string) => void
 }
 
 export function WatchlistPanel({ tickers, connected, updatedAt, onTickerSelect }: WatchlistPanelProps) {
@@ -64,7 +64,7 @@ export function WatchlistPanel({ tickers, connected, updatedAt, onTickerSelect }
             </thead>
             <tbody>
               {tickers.map(t => (
-                <tr key={t.ticker} onClick={() => onTickerSelect?.(t.ticker, t.price, t.change_pct)}>
+                <tr key={t.ticker} onClick={() => onTickerSelect?.(t.ticker, t.price, t.change_pct, t.name)}>
                   <td className="ticker-symbol">{t.ticker}</td>
                   <td>{t.price.toFixed(2)}</td>
                   <td className={t.change_pct >= 0 ? 'positive' : 'negative'}>

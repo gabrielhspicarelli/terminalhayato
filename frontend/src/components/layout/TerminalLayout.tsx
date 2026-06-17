@@ -14,6 +14,7 @@ interface SelectedAsset {
   ticker: string
   price: number
   change: number
+  name: string
 }
 
 export function TerminalLayout() {
@@ -30,8 +31,8 @@ export function TerminalLayout() {
           tickers={data?.tickers ?? []}
           connected={connected}
           updatedAt={data?.updated_at}
-          onTickerSelect={(ticker, price, change) =>
-            setSelectedAsset({ ticker, price, change })
+          onTickerSelect={(ticker, price, change, name) =>
+            setSelectedAsset({ ticker, price, change, name })
           }
         />
         <ChartPanel />
@@ -39,8 +40,8 @@ export function TerminalLayout() {
         <MacroPanel
           indices={data?.macro ?? []}
           updatedAt={data?.updated_at}
-          onIndexSelect={(ticker, price, change) =>
-            setSelectedAsset({ ticker, price, change })
+          onIndexSelect={(ticker, price, change, name) =>
+            setSelectedAsset({ ticker, price, change, name })
           }
         />
       </main>

@@ -6,7 +6,7 @@ import type { MacroIndex, MacroRates } from '../../types/macro'
 interface MacroPanelProps {
   indices?: MacroIndex[]
   updatedAt?: string
-  onIndexSelect?: (ticker: string, price: number, change: number) => void
+  onIndexSelect?: (ticker: string, price: number, change: number, name: string) => void
 }
 
 function formatValue(entry: MacroCatalogEntry, index: MacroIndex | undefined, rates: MacroRates | null): string {
@@ -53,7 +53,7 @@ export function MacroPanel({ indices = [], updatedAt, onIndexSelect }: MacroPane
                   key={entry.key}
                   className={`macro-row${clickable ? ' clickable' : ''}`}
                   onClick={clickable && index
-                    ? () => onIndexSelect?.(entry.key, index.price, index.change_pct)
+                    ? () => onIndexSelect?.(entry.key, index.price, index.change_pct, entry.label)
                     : undefined}
                 >
                   <span className="macro-label">

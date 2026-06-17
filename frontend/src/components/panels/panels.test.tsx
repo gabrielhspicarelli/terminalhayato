@@ -59,7 +59,7 @@ describe('WatchlistPanel', () => {
     const user = userEvent.setup()
     render(<WatchlistPanel tickers={MOCK_TICKERS} connected={true} onTickerSelect={onTickerSelect} />)
     await user.click(screen.getByText('PETR4'))
-    expect(onTickerSelect).toHaveBeenCalledWith('PETR4', 37.42, 1.24)
+    expect(onTickerSelect).toHaveBeenCalledWith('PETR4', 37.42, 1.24, 'Petrobras')
   })
 
   it('remove button does not trigger row selection (stopPropagation)', async () => {
