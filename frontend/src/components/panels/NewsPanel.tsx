@@ -4,6 +4,7 @@ import type { NewsItem } from '../../types/news'
 
 interface NewsPanelProps {
   selectedName?: string | null
+  selectedTicker?: string | null
   onClearFilter?: () => void
 }
 
@@ -14,7 +15,7 @@ function formatTime(iso: string | null): string {
   return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 }
 
-export function NewsPanel({ selectedName, onClearFilter }: NewsPanelProps) {
+export function NewsPanel({ selectedName, selectedTicker, onClearFilter }: NewsPanelProps) {
   const [items, setItems] = useState<NewsItem[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(false)
@@ -24,12 +25,12 @@ export function NewsPanel({ selectedName, onClearFilter }: NewsPanelProps) {
     let cancelled = false
     setLoading(true)
     setError(false)
-    fetchNews(selectedName ?? undefined)
+    fetchNews(selectedName ?? undefined, selectedTicker ?? undefined)
       .then(res => { if (!cancelled) setItems(res.items) })
       .catch(() => { if (!cancelled) setError(true) })
       .finally(() => { if (!cancelled) setLoading(false) })
     return () => { cancelled = true }
-  }, [selectedName, retryKey])
+  }, [selectedName, selectedTicker, retryKey])
 
   return (
     <div className="panel">

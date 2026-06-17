@@ -20,8 +20,9 @@ def test_news_general():
 def test_news_filtered_passes_q():
     captured = {}
 
-    async def fake_get_news(q=None):
+    async def fake_get_news(q=None, ticker=None):
         captured["q"] = q
+        captured["ticker"] = ticker
         return {"items": [], "query": q}
 
     with patch("app.news.router.get_news", new=fake_get_news):
@@ -29,3 +30,17 @@ def test_news_filtered_passes_q():
     assert resp.status_code == 200
     assert captured["q"] == "Petrobras"
     assert resp.json()["query"] == "Petrobras"
+
+
+def test_news_passes_ticker():
+    captured = {}
+
+    async def fake_get_news(q=None, ticker=None):
+        captured["q"] = q
+        captured["ticker"] = ticker
+        return {"items": [], "query": ticker}
+
+    with patch("app.news.router.get_news", new=fake_get_news):
+        resp = client.get("/news?ticker=VALE3")
+    assert resp.status_code == 200
+    assert captured["ticker"] == "VALE3"

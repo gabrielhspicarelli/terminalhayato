@@ -38,6 +38,7 @@ export function TerminalLayout() {
         <ChartPanel />
         <NewsPanel
           selectedName={selectedAsset?.name ?? null}
+          selectedTicker={selectedAsset?.ticker ?? null}
           onClearFilter={() => setSelectedAsset(null)}
         />
         <MacroPanel

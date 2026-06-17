@@ -108,7 +108,7 @@ export function ChartModal({ ticker, price, change, name, onClose }: Props) {
   useEffect(() => {
     if (!ticker) return
     let cancelled = false
-    fetchNews(name ?? ticker)
+    fetchNews(name ?? undefined, ticker)
       .then(res => { if (!cancelled) setNews(res.items.slice(0, 5)) })
       .catch(() => { if (!cancelled) setNews([]) })
     return () => { cancelled = true }

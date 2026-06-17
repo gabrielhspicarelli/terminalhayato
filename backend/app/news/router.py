@@ -9,5 +9,5 @@ router = APIRouter(prefix="/news", tags=["news"])
 
 
 @router.get("")
-async def news(q: Optional[str] = None) -> dict:
-    return await get_news(q)
+async def news(q: Optional[str] = None, ticker: Optional[str] = None) -> dict:
+    return await get_news(q, ticker)
